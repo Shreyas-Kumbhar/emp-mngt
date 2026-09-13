@@ -67,23 +67,4 @@ public class EmployeeController {
         return "redirect:/";
     }
 
-    // ── Register employee ─────────────────────────────────────────────────────
-
-    @GetMapping("/register")
-    public String registerForm(Model model) {
-        model.addAttribute("employee", new Employee());
-        return "register";
-    }
-
-    @PostMapping("/register")
-    public String registerEmployee(@Valid @ModelAttribute Employee employee,
-                                   BindingResult result,
-                                   Model model) {
-        if (result.hasErrors()) {
-            return "register";
-        }
-        Employee saved = repo.save(employee);
-        model.addAttribute("employee", saved);
-        return "success";
-    }
 }
