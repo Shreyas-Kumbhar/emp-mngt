@@ -7,25 +7,30 @@
 <body>
 
 <h2>Employee List</h2>
-<a href="/add">Add Employee</a>
+<a href="/add">Add Employee</a> |
+<a href="/register">Register Employee</a>
 
 <table>
     <tr>
         <th>Name</th>
         <th>Email</th>
-        <th>Dept</th>
+        <th>Department</th>
         <th>Salary</th>
-        <th>Action</th>
+        <th>Actions</th>
     </tr>
-
     <tr th:each="e : ${employees}">
         <td th:text="${e.name}"></td>
         <td th:text="${e.email}"></td>
         <td th:text="${e.department}"></td>
         <td th:text="${e.salary}"></td>
         <td>
-            <a th:href="@{/delete/{id}(id=${e.id})}">Delete</a>
+            <a th:href="@{/edit/{id}(id=${e.id})}">Edit</a> |
+            <a th:href="@{/delete/{id}(id=${e.id})}"
+               onclick="return confirm('Delete this employee?')">Delete</a>
         </td>
+    </tr>
+    <tr th:if="${#lists.isEmpty(employees)}">
+        <td colspan="5">No employees found.</td>
     </tr>
 </table>
 
